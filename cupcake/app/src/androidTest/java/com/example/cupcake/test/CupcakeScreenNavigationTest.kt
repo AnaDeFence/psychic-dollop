@@ -6,7 +6,10 @@ import androidx.navigation.testing.TestNavHostController
 import com.example.cupcake.CupcakeApp
 import androidx.compose.ui.platform.LocalContext
 import androidx.navigation.compose.ComposeNavigator
+import com.example.cupcake.CupcakeScreen
 import org.junit.Before
+import org.junit.Test
+import org.junit.Assert.assertEquals
 
 class CupcakeScreenNavigationTest {
     @get:Rule
@@ -22,6 +25,10 @@ class CupcakeScreenNavigationTest {
             }
             CupcakeApp(navController = navController)
         }
+    }
+    @Test
+    fun cupcakeNavHost_verifyStartDestination() {
+        navController.assertCurrentRouteName(CupcakeScreen.Start.name)
     }
 
 }
