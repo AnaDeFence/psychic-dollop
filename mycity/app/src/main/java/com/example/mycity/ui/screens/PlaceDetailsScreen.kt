@@ -23,7 +23,6 @@ fun PlaceDetailsScreen(
 ) {
     Column(modifier = modifier.fillMaxSize()) {
 
-        // ↓↓↓ ВОТ ЭТА ПРОВЕРКА ↓↓↓
         if (place != null) {
             TopAppBar(
                 title = { Text(stringResource(R.string.details_title)) },
@@ -34,7 +33,6 @@ fun PlaceDetailsScreen(
                 }
             )
         }
-        // ↑↑↑ КОНЕЦ ПРОВЕРКИ ↑↑↑
 
         if (place == null) {
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
