@@ -1,5 +1,10 @@
 package com.example.mycity.data
 
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.LocalCafe
+import androidx.compose.material.icons.filled.Movie
+import androidx.compose.material.icons.filled.Museum
+import androidx.compose.material.icons.filled.Restaurant
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.example.mycity.R
 
