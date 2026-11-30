@@ -66,6 +66,7 @@ import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Devices
 import androidx.compose.ui.tooling.preview.Preview
@@ -75,75 +76,70 @@ import com.example.sports.R
 import com.example.sports.data.LocalSportsDataProvider
 import com.example.sports.model.Sport
 import com.example.sports.ui.theme.SportsTheme
+import com.example.sports.utils.SportsContentType
 
 /**
  * Main composable that serves as container
  * which displays content according to [uiState] and [windowSize]
  */
-@OptIn(ExperimentalMaterial3WindowSizeClassApi::class)
 @Composable
-fun SportsApp() {
+fun SportsApp(
+    windowSize: WindowWidthSizeClass,
+    onBackPressed: () -> Unit,
+) {
     val viewModel: SportsViewModel = viewModel()
     val uiState by viewModel.uiState.collectAsState()
+    val contentType = when (windowSize) {
+        WindowWidthSizeClass.Compact,
+        WindowWidthSizeClass.Medium -> SportsContentType.ListOnly
 
-    val activity = LocalContext.current as Activity
-    val windowSizeClass = calculateWindowSizeClass(activity)
+        WindowWidthSizeClass.Expanded -> SportsContentType.ListAndDetail
+        else -> SportsContentType.ListOnly
+    }
 
     Scaffold(
         topBar = {
             SportsAppBar(
                 isShowingListPage = uiState.isShowingListPage,
                 onBackButtonClick = { viewModel.navigateToListPage() },
+                windowSize = windowSize
             )
         }
     ) { innerPadding ->
-        when (windowSizeClass.widthSizeClass) {
-            WindowWidthSizeClass.Expanded -> {
-                // Планшет: список и детали рядом
-                SportsListAndDetail(
+        if (contentType == SportsContentType.ListAndDetail) {
+            SportsListAndDetail(
+                sports = uiState.sportsList,
+                selectedSport = uiState.currentSport,
+                onClick = {
+                    viewModel.updateCurrentSport(it)
+                },
+                onBackPressed = onBackPressed,
+                contentPadding = innerPadding,
+                modifier = Modifier.fillMaxWidth()
+            )
+        } else {
+            if (uiState.isShowingListPage) {
+                SportsList(
                     sports = uiState.sportsList,
-                    selectedSport = uiState.currentSport,
                     onClick = {
                         viewModel.updateCurrentSport(it)
                         viewModel.navigateToDetailPage()
                     },
-                    onBackPressed = {
-                        // На Expanded "Назад" = выход из приложения
-                        activity.finish()
-                    },
+                    modifier = Modifier.padding(horizontal = dimensionResource(R.dimen.padding_medium)),
                     contentPadding = innerPadding,
                 )
-            }
-            else -> {
-                // Телефон / складной: как раньше — список ИЛИ детали
-                if (uiState.isShowingListPage) {
-                    SportsList(
-                        sports = uiState.sportsList,
-                        onClick = {
-                            viewModel.updateCurrentSport(it)
-                            viewModel.navigateToDetailPage()
-                        },
-                        contentPadding = innerPadding,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(
-                                top = dimensionResource(R.dimen.padding_medium),
-                                start = dimensionResource(R.dimen.padding_medium),
-                                end = dimensionResource(R.dimen.padding_medium),
-                            )
-                    )
-                } else {
-                    SportsDetail(
-                        selectedSport = uiState.currentSport,
-                        contentPadding = innerPadding,
-                        onBackPressed = { viewModel.navigateToListPage() }
-                    )
-                }
+            } else {
+                SportsDetail(
+                    selectedSport = uiState.currentSport,
+                    contentPadding = innerPadding,
+                    onBackPressed = {
+                        viewModel.navigateToListPage()
+                    }
+                )
             }
         }
     }
 }
-
 /**
  * Composable that displays the topBar and displays back button if back navigation is possible.
  */
@@ -152,20 +148,23 @@ fun SportsApp() {
 fun SportsAppBar(
     onBackButtonClick: () -> Unit,
     isShowingListPage: Boolean,
+    windowSize: WindowWidthSizeClass,
     modifier: Modifier = Modifier
 ) {
+    val isShowingDetailPage = windowSize != WindowWidthSizeClass.Expanded && !isShowingListPage
     TopAppBar(
         title = {
             Text(
                 text =
-                if (!isShowingListPage) {
-                    stringResource(R.string.detail_fragment_label)
-                } else {
-                    stringResource(R.string.list_fragment_label)
-                }
+                    if (isShowingDetailPage) {
+                        stringResource(R.string.detail_fragment_label)
+                    } else {
+                        stringResource(R.string.list_fragment_label)
+                    },
+                fontWeight = FontWeight.Bold
             )
         },
-        navigationIcon = if (!isShowingListPage) {
+        navigationIcon = if (isShowingDetailPage) {
             {
                 IconButton(onClick = onBackButtonClick) {
                     Icon(
