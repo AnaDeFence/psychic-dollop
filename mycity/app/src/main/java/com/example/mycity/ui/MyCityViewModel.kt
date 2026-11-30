@@ -1,6 +1,11 @@
 package com.example.mycity.ui
 
 import androidx.lifecycle.ViewModel
+import com.example.mycity.data.Category
+import com.example.mycity.data.Place
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.update
 
 class MyCityViewModel : ViewModel() {
 
@@ -8,26 +13,18 @@ class MyCityViewModel : ViewModel() {
     val uiState: StateFlow<MyCityUiState> = _uiState
 
     fun selectCategory(category: Category) {
-        _uiState.update {
-            it.copy(
-                currentCategory = category,
-                currentPlace = null,
-                places = LocalPlacesDataProvider.getPlacesByCategory(category)
-            )
-        }
+        _uiState.update { it.copy(currentCategory = category, currentPlace = null) }
     }
 
     fun selectPlace(place: Place) {
         _uiState.update { it.copy(currentPlace = place) }
     }
 
-    fun backToCategories() {
-        _uiState.update {
-            it.copy(currentCategory = null, currentPlace = null, places = emptyList())
-        }
+    fun clearPlace() {
+        _uiState.update { it.copy(currentPlace = null) }
     }
 
-    fun backToPlaces() {
-        _uiState.update { it.copy(currentPlace = null) }
+    fun reset() {
+        _uiState.update { MyCityUiState() }
     }
 }
