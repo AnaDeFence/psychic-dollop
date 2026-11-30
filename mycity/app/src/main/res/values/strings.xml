@@ -1,0 +1,104 @@
+<resources>
+    <string name="app_name">my city</string>
+
+    <!-- Общие элементы -->
+    <string name="back_button">Назад</string>
+    <string name="next">Далее</string>
+    <string name="places_count">%1$d мест</string>
+
+    <!-- Главное меню (категории) -->
+    <string name="menu_title">Куда сходить в Казани</string>
+    <string name="menu_subtitle">Выберите категорию</string>
+
+    <string name="category_coffee">Кофейни</string>
+    <string name="category_restaurants">Рестораны</string>
+    <string name="category_cinemas">Кинотеатры</string>
+    <string name="category_museums">Музеи</string>
+
+    <!-- Заголовки экранов -->
+    <string name="coffee_title">Кофейни Казани</string>
+    <string name="restaurants_title">Рестораны Казани</string>
+    <string name="cinemas_title">Кинотеатры Казани</string>
+    <string name="museums_title">Музеи Казани</string>
+
+    <!-- Экран деталей -->
+    <string name="details_title">О месте</string>
+    <string name="address_label">Адрес</string>
+    <string name="description_label">Описание</string>
+
+    <!-- ============ КОФЕЙНИ ============ -->
+    <string name="coffee_1_name">Coffee Day</string>
+    <string name="coffee_1_address">ул. Баумана, 15</string>
+    <string name="coffee_1_description">Уютная кофейня в самом центре Казани, на пешеходной улице Баумана. Спешелти-кофе, свежая выпечка и десерты. Отличное место, чтобы передохнуть после прогулки по городу.</string>
+
+    <string name="coffee_2_name">Soul Coffee</string>
+    <string name="coffee_2_address">ул. Профсоюзная, 12</string>
+    <string name="coffee_2_description">Кофейня с собственной обжаркой зерна. В меню — фильтр-кофе, эспрессо-напитки и авторские десерты. Тихое место для работы и встреч.</string>
+
+    <string name="coffee_3_name">Bake House</string>
+    <string name="coffee_3_address">ул. Пушкина, 5</string>
+    <string name="coffee_3_description">Кофейня-пекарня: свежий хлеб, круассаны и кофе. По утрам здесь особенно атмосферно — пахнет выпечкой и свежемолотым кофе.</string>
+
+    <string name="coffee_4_name">Coffee &amp; People</string>
+    <string name="coffee_4_address">ул. Островского, 38</string>
+    <string name="coffee_4_description">Небольшая кофейня с дружелюбным персоналом и большим выбором зерна. Есть веранда — приятно сидеть летом.</string>
+
+    <!-- ============ РЕСТОРАНЫ ============ -->
+    <string name="restaurant_1_name">Татарская усадьба</string>
+    <string name="restaurant_1_address">ул. Баумана, 45</string>
+    <string name="restaurant_1_description">Ресторан национальной татарской кухни. Попробуйте эчпочмак, беляши, кыстыбый и чай с травами. Интерьер в традиционном стиле.</string>
+
+    <string name="restaurant_2_name">Пир</string>
+    <string name="restaurant_2_address">ул. Кремлёвская, 21</string>
+    <string name="restaurant_2_description">Татарская выпечка и домашняя кухня. Большие порции, доступные цены, атмосфера семейного кафе.</string>
+
+    <string name="restaurant_3_name">Дом чая</string>
+    <string name="restaurant_3_address">ул. Баумана, 64</string>
+    <string name="restaurant_3_description">Историческое кафе на Баумана, работает с советских времён. Татарская кухня, выпечка и, конечно, чай.</string>
+
+    <string name="restaurant_4_name">Тюбетей</string>
+    <string name="restaurant_4_address">ул. Пушкина, 3</string>
+    <string name="restaurant_4_description">Современный ресторан татарской кухни: национальные блюда в современной подаче, хороший выбор вегетарианских позиций.</string>
+
+    <!-- ============ КИНОТЕАТРЫ ============ -->
+    <string name="cinema_1_name">КАРО Казань</string>
+    <string name="cinema_1_address">ТРЦ «Кольцо», ул. Петербургская, 1</string>
+    <string name="cinema_1_description">Современный многозальный кинотеатр в центре города. IMAX, комфортные кресла, большой выбор фильмов и сеансов.</string>
+
+    <string name="cinema_2_name">Синема Парк</string>
+    <string name="cinema_2_address">ТРЦ «Мега», пр. Победы, 141</string>
+    <string name="cinema_2_description">Кинотеатр в крупном ТРЦ. Несколько залов, в том числе с Dolby Atmos. Удобно совместить с шопингом.</string>
+
+    <string name="cinema_3_name">Мираж Синема</string>
+    <string name="cinema_3_address">ТРЦ «Тандер», ул. Портовая, 39</string>
+    <string name="cinema_3_description">Кинотеатр с современными залами и доступными ценами. Есть утренние сеансы со скидками.</string>
+
+    <string name="cinema_4_name">Киномакс</string>
+    <string name="cinema_4_address">ТРЦ «Южный», ул. Дубравная, 45</string>
+    <string name="cinema_4_description">Кинотеатр на юге города. Удобная парковка, просторные залы, большой выбор попкорна и напитков.</string>
+
+    <!-- ============ МУЗЕИ ============ -->
+    <string name="museum_1_name">Казанский Кремль</string>
+    <string name="museum_1_address">Кремль, Казань</string>
+    <string name="museum_1_description">Главная достопримечательность Казани и объект ЮНЕСКО. На территории — мечеть Кул-Шариф, Благовещенский собор, музеи и смотровые площадки.</string>
+
+    <string name="museum_2_name">Национальный музей Республики Татарстан</string>
+    <string name="museum_2_address">ул. Кремлёвская, 2</string>
+    <string name="museum_2_description">Один из старейших музеев России. Экспозиции об истории, культуре и природе Татарстана. Интересно и взрослым, и детям.</string>
+
+    <string name="museum_3_name">Дом-музей Е. А. Боратынского</string>
+    <string name="museum_3_address">ул. Мусина, 4</string>
+    <string name="museum_3_description">Музей поэта Евгения Боратынского в историческом особняке. Атмосфера XIX века, литературные экспозиции и временные выставки.</string>
+
+    <string name="museum_4_name">Музей истории города Казани</string>
+    <string name="museum_4_address">ул. Баумана, 31</string>
+    <string name="museum_4_description">Музей об истории Казани с древности до наших дней. Археологические находки, старые фотографии и интерактивные экспозиции.</string>
+
+    <string name="museum_5_name">Центр «Эрмитаж-Казань»</string>
+    <string name="museum_5_address">Кремль, 6</string>
+    <string name="museum_5_description">Выставочный центр Государственного Эрмитажа в Казанском Кремле. Здесь проходят выставки мирового уровня.</string>
+
+    <!-- ============ ОШИБКИ / СОСТОЯНИЯ ============ -->
+    <string name="empty_list">Пока нет мест в этой категории</string>
+    <string name="select_category">Выберите категорию</string>
+</resources>
